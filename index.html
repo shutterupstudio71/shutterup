@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shutterup Studio — Get Your Photos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#0d1117;--ink-soft:#4a5568;--ink-muted:#8a9ab5;--paper:#faf9f7;--white:#fff;--gold:#c9a84c;--gold-pale:#f5edd8;--blue:#1a3a5c;--blue-mid:#2563a8;--green:#38a169;--border:rgba(0,0,0,.10);--shadow:0 2px 24px rgba(13,17,23,.08);--r:14px}
+html{scroll-behavior:smooth}body{font-family:'Inter',sans-serif;background:var(--paper);color:var(--ink);min-height:100vh;-webkit-font-smoothing:antialiased}
+.hero{background:var(--blue);color:#fff;padding:56px 24px 64px;text-align:center;position:relative;overflow:hidden}
+.hero::before,.hero::after{content:'';position:absolute;border-radius:50%;pointer-events:none;border:1.5px solid rgba(201,168,76,.15)}
+.hero::before{width:340px;height:340px;top:-80px;right:-80px}
+.hero::after{width:200px;height:200px;top:-30px;right:-30px;border-width:1px}
+.eyebrow{font-size:11px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:16px}
+.hero h1{font-family:'DM Serif Display',serif;font-size:clamp(34px,7vw,58px);line-height:1.12;margin-bottom:16px}
+.hero h1 em{font-style:italic;color:var(--gold)}
+.hero-sub{font-size:16px;color:rgba(255,255,255,.72);max-width:460px;margin:0 auto 30px;line-height:1.65}
+.badge{display:inline-flex;align-items:center;gap:8px;background:rgba(201,168,76,.12);border:1px solid rgba(201,168,76,.3);border-radius:100px;padding:8px 18px;font-size:13px;color:var(--gold);font-weight:500}
+.steps{background:#fff;border-bottom:1px solid var(--border);padding:22px;display:flex;justify-content:center;flex-wrap:wrap}
+.step{display:flex;align-items:center;gap:9px;padding:6px 14px;position:relative}
+.step:not(:last-child)::after{content:'→';position:absolute;right:-5px;color:var(--ink-muted);font-size:13px}
+.sn{width:26px;height:26px;border-radius:50%;background:var(--blue);color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.sl{font-size:13px;font-weight:500;color:var(--ink-soft)}
+.main{max-width:540px;margin:0 auto;padding:40px 18px 72px}
+.ecard{background:#fff;border:1px solid var(--border);border-radius:var(--r);padding:22px 26px;margin-bottom:28px;box-shadow:var(--shadow)}
+.elabel{font-size:11px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+.ename{font-family:'DM Serif Display',serif;font-size:24px;margin-bottom:12px}
+.emeta{display:flex;gap:18px;flex-wrap:wrap}
+.emeta span{font-size:13px;color:var(--ink-soft)}
+.card{background:#fff;border:1px solid var(--border);border-radius:var(--r);padding:30px 26px;box-shadow:var(--shadow)}
+.card-title{font-family:'DM Serif Display',serif;font-size:22px;margin-bottom:5px}
+.card-sub{font-size:14px;color:var(--ink-soft);margin-bottom:26px;line-height:1.6}
+.fg{margin-bottom:18px}
+label{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
+.opt{font-weight:400;color:var(--ink-muted);margin-left:4px}
+input[type=text],input[type=tel],input[type=email]{width:100%;padding:12px 15px;border:1.5px solid var(--border);border-radius:10px;font-family:'Inter',sans-serif;font-size:15px;color:var(--ink);background:var(--paper);outline:none;transition:border .18s,box-shadow .18s;-webkit-appearance:none}
+input:focus{border-color:var(--blue-mid);box-shadow:0 0 0 3px rgba(37,99,168,.12);background:#fff}
+input.err{border-color:#e53e3e;box-shadow:0 0 0 3px rgba(229,62,62,.1)}
+.ferr{display:none;font-size:12px;color:#e53e3e;margin-top:5px}
+.ferr.show{display:block}
+.sz{border:2px dashed rgba(0,0,0,.18);border-radius:12px;padding:26px 18px;text-align:center;cursor:pointer;transition:border-color .2s,background .2s;position:relative;background:var(--paper)}
+.sz:hover,.sz.drag{border-color:var(--blue-mid);background:#edf3fb}
+.sz.done{border-color:var(--green);background:#f0fff4}
+.sz-icon{width:44px;height:44px;margin:0 auto 12px;background:var(--blue);border-radius:50%;display:flex;align-items:center;justify-content:center}
+.sz-icon svg{width:20px;height:20px;fill:#fff}
+.sz-title{font-size:15px;font-weight:600;margin-bottom:4px}
+.sz-sub{font-size:13px;color:var(--ink-muted)}
+.sz input[type=file]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.prev{display:none;margin-top:14px}
+.prev img{width:86px;height:86px;object-fit:cover;border-radius:50%;border:3px solid var(--green);margin-bottom:6px}
+.prev-name{font-size:13px;color:#276749;font-weight:500}
+.tips{background:var(--gold-pale);border-radius:10px;padding:12px 15px;margin-top:12px}
+.tips b{font-size:12px;color:#7b5e1a;display:block;margin-bottom:5px}
+.tips ul{padding-left:15px;margin:0}
+.tips li{font-size:12px;color:#7b5e1a;line-height:1.8}
+.consent-row{background:#f0f4ff;border:1px solid rgba(37,99,168,.18);border-radius:10px;padding:14px 16px;display:flex;gap:11px;align-items:flex-start;cursor:pointer;transition:background .15s}
+.consent-row:hover{background:#e4ecfb}
+.consent-row input{width:18px;height:18px;flex-shrink:0;margin-top:2px;accent-color:var(--blue-mid);cursor:pointer}
+.ct{font-size:13px;color:var(--ink-soft);line-height:1.6}
+.btn{width:100%;padding:15px;background:var(--blue);color:#fff;font-family:'Inter',sans-serif;font-size:16px;font-weight:600;border:none;border-radius:12px;cursor:pointer;transition:background .18s,transform .1s;display:flex;align-items:center;justify-content:center;gap:8px;margin-top:24px}
+.btn:hover{background:#152d49}.btn:active{transform:scale(.99)}.btn:disabled{background:#8a9ab5;cursor:not-allowed;transform:none}
+.spin{display:none;width:18px;height:18px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:sp .7s linear infinite}
+.btn.loading .spin{display:block}.btn.loading .bt{display:none}
+@keyframes sp{to{transform:rotate(360deg)}}
+.success{display:none;text-align:center;padding:48px 16px}.success.show{display:block}.card.hide{display:none}
+.sc{width:76px;height:76px;background:var(--green);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 22px}
+.sc svg{width:36px;height:36px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.st{font-family:'DM Serif Display',serif;font-size:26px;margin-bottom:10px}
+.sb{font-size:15px;color:var(--ink-soft);max-width:370px;margin:0 auto 24px;line-height:1.7}
+.seta{display:inline-block;background:var(--gold-pale);border:1px solid rgba(201,168,76,.3);border-radius:8px;padding:11px 20px;font-size:14px;color:#7b5e1a;font-weight:500}
+footer{text-align:center;padding:28px 20px;border-top:1px solid var(--border);margin-top:24px}
+.fl{font-family:'DM Serif Display',serif;font-size:17px;color:var(--blue);margin-bottom:5px}
+.fs{font-size:12px;color:var(--ink-muted)}
+.fs a{color:var(--blue-mid);text-decoration:none}
+@media(max-width:480px){.steps{padding:14px 6px}.step{padding:5px 8px}.sl{font-size:11px}.card,.ecard{padding:20px 14px}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <p class="eyebrow">📸 Shutterup Studio by Rajan Singh</p>
+  <h1>Find <em>your</em> photos<br>instantly</h1>
+  <p class="hero-sub">Upload your selfie and our AI finds every photo of you from the event — delivered to your WhatsApp.</p>
+  <div class="badge">✦ Powered by AI face recognition</div>
+</header>
+
+<div class="steps">
+  <div class="step"><div class="sn">1</div><span class="sl">Fill details</span></div>
+  <div class="step"><div class="sn">2</div><span class="sl">Upload selfie</span></div>
+  <div class="step"><div class="sn">3</div><span class="sl">AI matches photos</span></div>
+  <div class="step"><div class="sn">4</div><span class="sl">Get gallery on WhatsApp</span></div>
+</div>
+
+<main class="main">
+  <div class="ecard">
+    <p class="elabel">You're registering for</p>
+    <h2 class="ename" id="evName">Loading…</h2>
+    <div class="emeta">
+      <span>📅 <span id="evDate"></span></span>
+      <span>📍 <span id="evVenue"></span></span>
+    </div>
+  </div>
+
+  <div class="card" id="formCard">
+    <h2 class="card-title">Register to get your photos</h2>
+    <p class="card-sub">Takes under a minute. Your selfie is only used to find your photos and is never shared.</p>
+    <form id="regForm" novalidate>
+      <div class="fg">
+        <label for="iname">Full name</label>
+        <input type="text" id="iname" placeholder="e.g. Priya Sharma" autocomplete="name" required>
+        <p class="ferr" id="inameErr">Please enter your full name</p>
+      </div>
+      <div class="fg">
+        <label for="iphone">WhatsApp number</label>
+        <input type="tel" id="iphone" placeholder="e.g. 9876543210" autocomplete="tel" required>
+        <p class="ferr" id="iphoneErr">Enter a valid 10-digit Indian mobile number</p>
+      </div>
+      <div class="fg">
+        <label for="iemail">Email address <span class="opt">(optional — for backup delivery)</span></label>
+        <input type="email" id="iemail" placeholder="e.g. priya@gmail.com" autocomplete="email">
+      </div>
+      <div class="fg">
+        <label>Your selfie <span style="color:#e53e3e">*</span></label>
+        <div class="sz" id="sz">
+          <div class="sz-icon"><svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg></div>
+          <p class="sz-title">Tap to upload a selfie</p>
+          <p class="sz-sub">JPG or PNG · Max 8MB · Face must be clearly visible</p>
+          <input type="file" id="selfieFile" accept="image/jpeg,image/png,image/webp">
+          <div class="prev" id="prev">
+            <img id="thumb" src="" alt="Selfie preview">
+            <p class="prev-name" id="fname"></p>
+          </div>
+        </div>
+        <p class="ferr" id="selfieErr">Please upload a clear selfie photo</p>
+        <div class="tips">
+          <b>💡 For best matching results</b>
+          <ul>
+            <li>Face the camera directly with good lighting</li>
+            <li>No sunglasses, masks, or heavy filters</li>
+            <li>Use a recent photo taken today or recently</li>
+          </ul>
+        </div>
+      </div>
+      <div class="fg">
+        <label class="consent-row" for="iconsent">
+          <input type="checkbox" id="iconsent" required>
+          <span class="ct">I agree that <strong>Shutterup Studio by Rajan Singh</strong> may use my selfie to find and share my photos from this event. My data will not be used for any other purpose.</span>
+        </label>
+        <p class="ferr" id="iconsentErr">Please accept to continue</p>
+      </div>
+      <button type="submit" class="btn" id="subBtn">
+        <span class="bt">Find my photos →</span>
+        <span class="spin"></span>
+      </button>
+    </form>
+  </div>
+
+  <div class="success" id="succView">
+    <div class="sc"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+    <h2 class="st">You're registered! 🎉</h2>
+    <p class="sb">Got it, <strong id="sname"></strong>! Your selfie is received. Once photos are processed, you'll get a WhatsApp message with your personal gallery link.</p>
+    <div class="seta">⏱️ Expect your photos within 2–4 hours of the event ending</div>
+  </div>
+</main>
+
+<footer>
+  <p class="fl">📸 Shutterup Studio</p>
+  <p class="fs">by Rajan Singh &nbsp;·&nbsp; <a href="mailto:shutterupstudio71@gmail.com">shutterupstudio71@gmail.com</a></p>
+</footer>
+
+<script>
+// ══════════════════════════════════════════════════════════════════
+// STEP: After deploying Apps Script, paste your Web App URL below
+// ══════════════════════════════════════════════════════════════════
+const BACKEND_URL = "PASTE_YOUR_APPS_SCRIPT_URL_HERE";
+// ══════════════════════════════════════════════════════════════════
+
+// Read event info from QR code URL params
+// QR URL format: https://yourusername.github.io/shutterup/?event=EVT001&name=Sharma+Wedding&date=15+June+2025&venue=Taj+Delhi
+(function(){
+  const p = new URLSearchParams(window.location.search);
+  document.getElementById("evName").textContent  = decodeURIComponent(p.get("name")  || "Shutterup Studio Event");
+  document.getElementById("evDate").textContent  = decodeURIComponent(p.get("date")  || "Date TBC");
+  document.getElementById("evVenue").textContent = decodeURIComponent(p.get("venue") || "Venue TBC");
+  window.EID = p.get("event") || "DEMO";
+})();
+
+// Selfie upload handling
+const fi = document.getElementById("selfieFile");
+const sz = document.getElementById("sz");
+fi.addEventListener("change", handleFile);
+["dragover","dragleave","drop"].forEach(ev => {
+  sz.addEventListener(ev, e => {
+    e.preventDefault();
+    sz.classList.toggle("drag", ev==="dragover");
+    if(ev==="drop" && e.dataTransfer.files[0]){ fi.files=e.dataTransfer.files; handleFile(); }
+  });
+});
+
+function handleFile(){
+  const f = fi.files[0]; if(!f) return;
+  if(f.size > 8*1024*1024){ se("selfie","File too large — use an image under 8MB"); return; }
+  ce("selfie"); sz.classList.add("done");
+  const r = new FileReader();
+  r.onload = e => {
+    document.getElementById("thumb").src = e.target.result;
+    document.getElementById("fname").textContent = "✓ "+f.name;
+    document.getElementById("prev").style.display = "block";
+    ["sz-icon","sz-title","sz-sub"].forEach(c=>sz.querySelector("."+c).style.display="none");
+  };
+  r.readAsDataURL(f);
+}
+
+function se(id,msg){
+  const e=document.getElementById("i"+id+"Err")||document.getElementById(id+"Err");
+  const i=document.getElementById("i"+id)||document.getElementById(id+"File");
+  if(e){if(msg)e.textContent=msg; e.classList.add("show");}
+  if(i&&i.classList) i.classList.add("err");
+}
+function ce(id){
+  const e=document.getElementById("i"+id+"Err")||document.getElementById(id+"Err");
+  const i=document.getElementById("i"+id)||document.getElementById(id+"File");
+  if(e) e.classList.remove("show");
+  if(i&&i.classList) i.classList.remove("err");
+}
+
+function validate(){
+  let ok=true;
+  const name=document.getElementById("iname").value.trim();
+  const phone=document.getElementById("iphone").value.trim();
+  const selfie=fi.files[0];
+  const consent=document.getElementById("iconsent").checked;
+  if(!name){se("name");ok=false;}else ce("name");
+  if(!/^[6-9]\d{9}$/.test(phone)){se("phone");ok=false;}else ce("phone");
+  if(!selfie){se("selfie","Please upload a clear selfie photo");ok=false;}else ce("selfie");
+  if(!consent){se("consent");ok=false;}else ce("consent");
+  return ok;
+}
+
+document.getElementById("regForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  if(!validate()) return;
+  const btn=document.getElementById("subBtn");
+  btn.classList.add("loading"); btn.disabled=true;
+
+  const name=document.getElementById("iname").value.trim();
+  const phone=document.getElementById("iphone").value.trim();
+  const email=document.getElementById("iemail").value.trim();
+  const file=fi.files[0];
+
+  const b64 = await new Promise(res=>{const r=new FileReader();r.onload=()=>res(r.result);r.readAsDataURL(file);});
+
+  const payload={
+    event_id: window.EID,
+    event_name: document.getElementById("evName").textContent,
+    name, phone, email,
+    selfie_filename: file.name,
+    selfie_b64: b64,
+    registered_at: new Date().toISOString(),
+    consent: true
+  };
+
+  try {
+    const res = await fetch(BACKEND_URL, {method:"POST", body: JSON.stringify(payload)});
+    const data = await res.json();
+    if(data.status==="ok"){
+      document.getElementById("formCard").classList.add("hide");
+      document.getElementById("sname").textContent = name.split(" ")[0];
+      document.getElementById("succView").classList.add("show");
+      window.scrollTo({top:0,behavior:"smooth"});
+    } else { throw new Error(data.message||"Failed"); }
+  } catch(err) {
+    console.error(err);
+    btn.classList.remove("loading"); btn.disabled=false;
+    alert("Something went wrong. Please try again.\nContact: shutterupstudio71@gmail.com");
+  }
+});
+</script>
+</body>
+</html>
